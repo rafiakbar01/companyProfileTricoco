@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-ivory font-sans antialiased selection:bg-gold/20 selection:text-ivory;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ivory tracking-[-0.02em];
+  }
+  :focus-visible {
+    outline: 2px solid #D9541E;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #EBE5D8; }
+  ::-webkit-scrollbar-thumb { background: #C7BFAF; border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: #D9541E; }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 10px 30px -18px rgba(17, 17, 17, 0.16);
+  }
+  .shadow-card-hover {
+    box-shadow: 0 2px 4px rgba(17, 17, 17, 0.05), 0 22px 40px -22px rgba(17, 17, 17, 0.24);
+  }
+  .hairline-t { @apply border-t border-line; }
+  .hairline-b { @apply border-b border-line; }
+  .on-dark {
+    @apply text-white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .overline {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-gold-700;
+  }
+  .mono-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ivory-muted;
+  }
+  .card {
+    @apply rounded-panel border border-line bg-surface-2 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-gold/50 hover:shadow-card-hover;
+  }
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-industrial px-7 text-[13px] font-semibold uppercase tracking-[0.08em] transition-all duration-300 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-white shadow-sm hover:bg-gold-600 hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-transparent text-ivory hover:border-gold hover:bg-white hover:text-gold-700;
+  }
+  .btn-ghost {
+    @apply btn px-0 text-ivory-muted hover:text-gold-700;
+  }
+  .input {
+    @apply h-12 w-full rounded-industrial border border-line bg-white px-4 text-sm text-ivory placeholder:text-ivory-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/15 transition-colors duration-200;
+  }
+  textarea.input {
+    @apply h-auto py-3;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-industrial border border-line bg-white px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ivory-muted;
+  }
+  .prose-body p {
+    @apply mb-4 leading-relaxed text-ivory-muted;
+  }
+  .prose-body h2 {
+    @apply mb-3 mt-8 text-2xl font-semibold text-ivory;
+  }
+  .prose-body ul {
+    @apply mb-4 list-disc space-y-1 pl-6 text-ivory-muted;
+  }
+}
+
+/* Admin area (terang, standar) */
+@layer components {
+  .admin-input {
+    @apply h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+  }
+  textarea.admin-input {
+    @apply h-auto py-2;
+  }
+  .admin-label {
+    @apply mb-1 block text-sm font-medium text-stone-700;
+  }
+  .abtn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition active:scale-95 disabled:opacity-50;
+  }
+  .abtn-primary {
+    @apply abtn bg-burgundy-700 text-white hover:bg-burgundy-500;
+  }
+  .abtn-gold {
+    @apply abtn bg-gold text-white font-bold hover:bg-gold-600;
+  }
+  .abtn-outline {
+    @apply abtn border border-stone-300 bg-white text-stone-700 hover:bg-stone-50;
+  }
+  .abtn-danger {
+    @apply abtn bg-danger text-white hover:opacity-90;
+  }
+}

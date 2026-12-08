@@ -1,0 +1,8 @@
+node_modules
+dist
+backend/vendor
+backend/.env
+frontend/.env
+frontend/.env.local
+.env
+.DS_Store
