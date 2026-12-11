@@ -589,7 +589,6 @@ class TricocoSeeder extends Seeder
             'customizations'    => $customSugar,
             'images'            => [
                 ['path' => '/storage/uploads/products/gula-aren-palm-sugar.jpg'],
-                ['path' => '/storage/uploads/products/palm-sugar-organik.jpg'],
             ],
             'packaging_ids'     => [$packSugar->id],
             'certification_ids' => [$cHalal->id, $cFood->id, $cCOA->id],

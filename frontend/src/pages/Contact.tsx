@@ -31,12 +31,12 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader overline={t('nav.contact')} title={t('contact.title')} text="Hubungi tim kami untuk konsultasi spesifikasi, permintaan sampel, atau penawaran harga ekspor." />
+      <PageHeader overline={t('nav.contact')} title={t('contact.title')} text={t('contact.subtitle')} />
       <section className="section bg-ink">
         <div className="container-x grid gap-10 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-2">
             <div className="space-y-5 border border-line bg-surface-2 p-7">
-              <h3 className="font-display text-xl font-semibold text-ivory">Informasi Kontak</h3>
+              <h3 className="font-display text-xl font-semibold text-ivory">{t('contact.info')}</h3>
               {item(t('contact.address'), tr(c?.address, lang))}
               {item(
                 t('contact.email'),
@@ -63,14 +63,14 @@ export default function Contact() {
                     rel="noreferrer"
                     href={waUrl}
                   >
-                    +{c.whatsapp} (Chat Langsung)
+                    +{c.whatsapp} ({t('contact.directChat')})
                   </a>
                 )
               )}
               {item(t('contact.hours'), tr(c?.hours, lang))}
 
               <div className="pt-2">
-                <p className="overline mb-2">Media Sosial</p>
+                <p className="overline mb-2">{t('contact.social')}</p>
                 <div className="flex flex-wrap gap-2 text-xs font-semibold">
                   {c?.instagram && (
                     <a
@@ -110,7 +110,7 @@ export default function Contact() {
               <div className="overflow-hidden rounded-panel border border-line shadow-card">
                 <iframe
                   src={c.map_embed}
-                  title="Lokasi Pabrik / Kantor"
+                  title={t('contact.mapTitle')}
                   loading="lazy"
                   className="h-72 w-full"
                   referrerPolicy="no-referrer-when-downgrade"

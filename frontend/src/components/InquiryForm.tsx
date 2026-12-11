@@ -50,13 +50,13 @@ export default function InquiryForm({ productId }: { productId?: number }) {
         <div className="mb-5 flex h-12 w-12 items-center justify-center border border-success/40 text-lg text-success">
           ✓
         </div>
-        <h3 className="mb-2 font-display text-xl font-semibold text-ivory">Terima Kasih!</h3>
+        <h3 className="mb-2 font-display text-xl font-semibold text-ivory">{t('form.successTitle')}</h3>
         <p className="max-w-md text-sm text-ivory-muted">{t('form.success')}</p>
         <button
           onClick={() => setState('idle')}
           className="btn-secondary mt-6"
         >
-          Kirim Pesan Lain
+          {t('form.sendAnother')}
         </button>
       </div>
     )
@@ -66,7 +66,7 @@ export default function InquiryForm({ productId }: { productId?: number }) {
     <form onSubmit={onSubmit} className="card space-y-5 p-6 md:p-8 animate-fade-in" noValidate>
       <div>
         <h2 className="font-display text-2xl font-semibold tracking-tight text-ivory">{t('form.title')}</h2>
-        <p className="mt-2 text-sm text-ivory-muted">Silakan lengkapi formulir di bawah ini untuk mengajukan penawaran atau informasi produk.</p>
+        <p className="mt-2 text-sm text-ivory-muted">{t('form.subtitle')}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -109,7 +109,7 @@ export default function InquiryForm({ productId }: { productId?: number }) {
 
       {state === 'error' && (
         <div className="border border-danger/40 bg-danger/10 p-4 text-xs font-medium text-red-300">
-          Gagal mengirim formulir. Silakan periksa kembali data Anda.
+          {t('form.error')}
         </div>
       )}
 
@@ -121,7 +121,7 @@ export default function InquiryForm({ productId }: { productId?: number }) {
         {state === 'sending' ? (
           <span className="flex items-center gap-2">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-            {t('common.loading')}
+            {t('form.sending')}
           </span>
         ) : (
           t('cta.send')

@@ -1,6 +1,16 @@
+import { demoRequest } from './demoData'
+
 const API = (import.meta.env.VITE_API_URL as string | undefined) ?? ''
 const ASSET = (import.meta.env.VITE_ASSET_URL as string | undefined) ?? ''
 const TOKEN_KEY = 'briket_admin_token'
+
+/**
+ * Mode demo aktif jika VITE_DEMO_MODE=true, atau saat build produksi (mis. Vercel)
+ * tanpa VITE_API_URL yang disetel (kecuali VITE_DEMO_MODE=false).
+ */
+export const IS_DEMO =
+  import.meta.env.VITE_DEMO_MODE === 'true' ||
+  (import.meta.env.PROD && !API && import.meta.env.VITE_DEMO_MODE !== 'false')
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY))
@@ -22,6 +32,8 @@ export class ApiError extends Error {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (IS_DEMO) return demoRequest<T>(method, path, body)
+
   const headers: Record<string, string> = { Accept: 'application/json' }
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
@@ -51,6 +63,16 @@ export const api = {
   del: (path: string) => request<void>('DELETE', path),
   /** Unduh file (mis. CSV) dengan header Authorization. */
   async download(path: string, filename: string) {
+    if (IS_DEMO) {
+      const csv = 'id,name,email,company,country,status\n1,Ahmad Al-Mansoor,ahmad@gulfhookah.example,Gulf Hookah Trading LLC,UAE,new\n'
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = filename
+      a.click()
+      URL.revokeObjectURL(url)
+      return
+    }
     const token = getToken()
     const res = await fetch(API + '/api' + path, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
     if (!res.ok) throw new ApiError(res.status, 'Gagal mengunduh')
